@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../static/css/styles.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"><!-- bootstrap-icons -->
+
+
+    <title>Login/Registo Usuario</title>
+</head>
+
+<!-- <body class="m-0 vh-100 row justify-content-center align-items-center bg-dark ms-5 me-5 mt-5 "> -->
+
+<body>
+    <header>
+        <div class="pos-f-t mb-3 ">
+            <div class="collapse" id="navbarToggleExternalContent">
+                <div class="bg-dark p-4 dropdown-menu-start text-secondary " style="width: 250px;">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="/">
+                                <i class="bi bi-house-fill"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/registro">
+                                <!-- <i class="bi bi-box-arrow-right"></i> Login -->
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <nav class="navbar navbar-dark bg-dark">
+                <div class="container-fluid">
+                    <a class="navbar-brand order-1" href="#"></a>
+                    <button class="navbar-toggler order-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+                        </svg>
+
+                    </button>
+                </div>
+            </nav>
+        </div>
+    <header>
+
+        <!-- </header> -->
+
+
+
+
+        <!-- Div LOGIN -->
+        <div class="container-sm  mx-auto col-8 rounded align-items-around mx-auto bg-white  p-4 text-center">
+
+            <div class="row ">
+                <div class="text-center col  mx-auto d-flex justify-content-between ">
+                    <!-- <div class="row "> -->
+
+                    <!-- <h3></h3> -->
+                    <!-- <img class="portada fondo-blur rounded float-start mx-auto col-auto " src="../static/images/imgComputador.jpg"> -->
+                    <!-- <p class="text-start fw-lighter fs-6 text-secondary">.</p> -->
+
+                    <div class="col  text-center">
+
+                        <div class="row align-items-center justify-content-center">
+                            <h2 class="fw-bold text-secondary mt-4 mb-5">Login</h2>
+
+                {% with messages = get_flashed_messages(category_filter=['login']) %}
+                {% if messages %}
+                <div class="alert alert-danger">
+                    {% for message in messages %}
+                    <p>{{message}}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                            <form action="/login" method="POST">
+                                <div class="row gap-2 p-2 col-8 mx-auto   text-start">
+
+                                    <label for="email">Correo:</label>
+                                    <input type="text" id="email" name="email" placeholder="nombre@correo.com"
+                                        class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+                                    <label for="password">Contraseña:</label>
+                                    <input type="password" id="password" name="password"
+                                        class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+                                    <div class="text-end mt-3  fixed-bottom-left">
+
+                                        <input type="submit" value="Entrar"
+                                            class="btn btn-outline-secondary  border rounded p-2 ">
+                                    </div>
+
+
+                                </div>
+
+
+                            </form>
+                            <!-- <a  href="#">Crear Cuenta</a> -->
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col  text-center">
+
+                    <div class="row align-items-center justify-content-center  ">
+                        <h2 class="fw-bold text-secondary mt-4 mb-5">Registro</h2>
+
+                        {% with messages = get_flashed_messages(category_filter=['registro']) %}
+                        {% if messages %}
+                        <div class="alert alert-danger">
+                            {% for message in messages %}
+                            <p>{{message}}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% endwith %}
+
+                        <form action="/register" method="POST">
+                            <div class="row gap-2 p-2 col-8 mx-auto text-start">
+
+                                <label for="first_name">Nombre:</label>
+                                <input type="text" id="first_name" name="first_name"
+                                    class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+                                <label for="last_name">Apellido:</label>
+                                <input type="text" id="last_name" name="last_name"
+                                    class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" placeholder="nombre@correo.com"
+                                    class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+
+                                <label for="rut">Rut:</label>
+                                <input type="text" id="rut" name="rut" placeholder="1.111.111-1"
+                                    class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+                                    
+
+                                <label for="password">Contraseña</label>
+                                <input type="password" id="password" name="password"
+                                    class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+                                <label for="confirm_password">Confirmar contraseña:</label>
+                                <input type="password" id="confirm_password" name="confirm_password"
+                                    class="form-control  rounded-pill ps-4 pe-5 w-80">
+
+
+                                <div class="text-end mt-3  fixed-bottom-left">
+
+                                    <input type="submit" value="Crear Cuenta"
+                                        class="btn btn-outline-secondary  border rounded p-2 ">
+                                </div>
+
+                                <!-- <div class="text-center mt-3">
+                                    <a href="/login/google" class="btn btn-outline-secondary border rounded p-2 d-flex align-items-center justify-content-center">
+                                        <img src="{{ url_for('static', filename='images/google-image.png') }}" alt="Google Logo" width="24" height="24" class="me-2">
+                                        Iniciar sesión con Google
+                                    </a>
+                                </div> -->
+                                
+
+                            </div>
+
+
+
+
+                        </form>
+                        <!-- <a  href="#">Crear Cuenta</a> -->
+
+                        <div class="text-end mt-3  fixed-bottom-left">
+
+                            <a class="btn btn-outline-secondary  border rounded p-2" href="/goback">Volver</a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- FIN DIV LOGIN -->
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script><!-- BOOTSTRAP -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="../static/js/eventos.js"></script><!-- eventos JS -->
+
+</body>
+
+</html>

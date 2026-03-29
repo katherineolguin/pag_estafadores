@@ -1,0 +1,170 @@
+body{
+    background-image: url("fondo.png");
+    /* background-color: rgb(41, 51, 61); */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.container-sm{
+    webkit-box-shadow: 0px 0px 12px 0px rgba(0,0,0,0.75);
+    moz-box-shadow: 0px 0px 12px 0px rgba(0,0,0,0.75);
+    box-shadow: 0px 0px 12px 0px rgba(0,0,0,0.75)
+}
+
+
+.container2{
+    webkit-box-shadow: 0px 0px 12px 0px rgba(0,0,0,0.75);
+    moz-box-shadow: 0px 0px 12px 0px rgba(0,0,0,0.75);
+    box-shadow: 0px 0px 12px 0px rgba(0,0,0,0.75)
+}
+
+.container-links a{
+    
+    
+
+}
+
+.portada{
+    width: 201px;
+    height: 188px;
+    
+}
+
+.imagen{
+    webkit-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.75);
+    moz-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.75);
+    box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.75)
+}
+/* -------------------------------------------------- */
+
+/* Estilos generales para el contenedor del header de las pestañas */
+.tabs-header {
+    display: flex;
+    align-items: center;
+    background-color:#F7F9F9;
+    overflow: hidden;
+}
+
+
+  /* Estilos para la lista de pestañas */
+.tabs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+  /* Estilos para cada pestaña individual */
+.tabs li {
+    padding: 10px 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Agrega la sombra aquí */
+    border: 1px  #ccc;
+    cursor: pointer;
+}
+
+  /* Estilo para la pestaña activa */
+.tabs li.selected {
+    background: rgb(238,238,238); /* Old browsers */
+    background: -moz-linear-gradient(top,  rgba(238,238,238,1) 0%, rgba(242,242,242,1) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top,  rgba(238,238,238,1) 0%,rgba(242,242,242,1) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom,  rgba(238,238,238,1) 0%,rgba(242,242,242,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+
+    font-weight: bold; 
+
+}
+
+
+
+/* Mostrar por defecto el panel de seguimiento */
+.tab-panel {
+    display: none;
+}
+#panel-seguimiento {
+    display: block;
+}
+ /* TAMAÑO VISOR DOCUMENTOS EN LAS PESTAÑAS  */
+/* 
+#pdfViewer {
+    width: 100%;
+    height: 500px;
+    border: 1px solid #ccc;
+} */
+
+
+/* Oculta la "X" en los navegadores basados en WebKit (Chrome, Edge, Safari) */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------------------------- */
+
+
+/* Estilos para el menú desplegable */
+#navbarToggleExternalContent {
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(-100%);
+    position: fixed;
+    left: 0;
+    top: 5%;
+    height: 100%;
+    width: 20%; /* Ocupa todo el ancho de la pantalla */
+    z-index: 1050;
+    overflow-y: auto;
+    background-color:rgb(35, 37, 39); /* Color de fondo del navbar */
+}
+
+/* Clase para mostrar el menú */
+#navbarToggleExternalContent.show {
+    transform: translateX(0%);
+}
+
+/* Estilos para el contenido principal */
+body{
+    transition: transform 0.3s ease-in-out;
+}
+
+body.menu-open {
+    transform: translateX(100%); /* Desplaza el contenido a la derecha */
+}
+
+/* Estilos para el navbar */
+.navbar {
+    z-index: 1051; /* Asegura que el navbar esté por encima del menú */
+}
+
+/* Estilos para el nombre del usuario */
+.navbar-brand {
+    margin-left: 10px; /* Ajusta el margen izquierdo según sea necesario */
+}
+
+/* ---------------------------input photos/documents--------------------------------- */
+
+/* Cambiar el color de fondo del área de Dropzone */
+/* .dropzone {
+    background-color: #f0f0f0;
+    border: 2px dashed #ccc;
+} */
+
+/* Cambiar el estilo del mensaje "Arrastra y suelta archivos aquí" */
+/* .dz-message {
+    font-size: 1.2em;
+    color: #be2e2e;
+} */
+
+/* Estilos para las miniaturas de las imágenes */
+/* .dz-image-preview img {
+    width: 100px;
+    height: 100px;
+}
+ */
+
+
+
+ 
